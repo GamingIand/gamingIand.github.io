@@ -96,7 +96,7 @@
                 box-sizing: border-box;
                 display: flex;
                 flex-direction: column;
-                gap: 22px;
+                gap: 24px;
             }
 
             h1 {
@@ -133,7 +133,7 @@
 
             /* Form Elements Styling */
             select, input[type="text"], input[type="url"] {
-                background: rgba(10, 10, 10, 0.8);
+                background: rgba(10, 10, 10, 0.85);
                 border: 1px solid var(--border-color);
                 color: var(--text-main);
                 padding: 12px 16px;
@@ -151,27 +151,26 @@
                 background: #000000;
             }
 
-            /* Clean Button Row Alignment */
+            /* Clean Aligned Button Row with Room for Skew */
             .button-group {
                 display: flex;
                 flex-wrap: wrap;
                 align-items: center;
-                gap: 10px;
-                margin-top: 10px;
+                gap: 14px;
+                padding: 4px 10px;
+                margin-top: 12px;
             }
 
-            /* Custom Styled Buttons */
+            /* Rounded Gold Parallelogram Buttons */
             button {
-                background: rgba(28, 28, 28, 0.9);
-                border: 1px solid var(--border-color);
-                color: var(--text-main);
-                padding: 10px 18px;
-                border-radius: 12px;
-                font-size: 14px;
-                font-weight: 600;
+                background: linear-gradient(125deg, #271a15 0%, #6b5324 45%, #d6b656 80%, #fae69e 100%);
+                border: 1px solid rgba(255, 223, 100, 0.55);
+                padding: 11px 24px;
+                border-radius: 7px;
                 cursor: pointer;
-                transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
-                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+                transform: skewX(-20deg);
+                transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
                 margin: 0;
                 position: relative;
                 overflow: hidden;
@@ -179,32 +178,45 @@
                 align-items: center;
                 justify-content: center;
                 min-height: 40px;
+                white-space: nowrap;
+            }
+
+            button > span {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                font-size: 14px;
+                font-weight: 800;
+                letter-spacing: 0.4px;
+                transform: skewX(20deg);
+                background: linear-gradient(180deg, #ffffff 15%, #c2c5cc 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
             }
 
             button:hover {
-                transform: translateY(-2px);
-                background: rgba(42, 38, 24, 0.95);
-                border-color: var(--gold-accent);
-                color: #ffffff;
-                box-shadow: 0 6px 16px rgba(245, 197, 66, 0.2);
+                transform: skewX(-20deg) translateY(-2px) scale(1.03);
+                background: linear-gradient(125deg, #38251e 0%, #8a6b2e 45%, #e8c766 80%, #fff2bd 100%);
+                border-color: #fff0a6;
+                box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
             }
 
             button:active {
-                transform: scale(0.96);
-                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+                transform: skewX(-20deg) scale(0.97);
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
             }
 
-            #saveButton, #apply-theme, #apply-custom-theme {
-                background: var(--gold-gradient);
-                border: none;
-                color: #000000;
-                font-weight: 700;
+            /* Subtle Secondary Variant for Reset / Danger Buttons */
+            #resetButton {
+                background: linear-gradient(125deg, #1b120e 0%, #4d3b19 45%, #9c8238 80%, #cbb160 100%);
+                border-color: rgba(255, 215, 0, 0.35);
             }
 
-            #saveButton:hover, #apply-theme:hover, #apply-custom-theme:hover {
-                opacity: 0.95;
-                color: #000000;
-                box-shadow: 0 6px 18px rgba(245, 197, 66, 0.4);
+            .btn-danger {
+                background: linear-gradient(125deg, #2b1010 0%, #6e1f1f 45%, #c93b3b 80%, #f87171 100%) !important;
+                border-color: rgba(248, 113, 113, 0.55) !important;
             }
 
             /* Theme Customization Grid */
@@ -318,10 +330,18 @@
                 });
             }
 
-            // Satisfying click ripple particle generator script
+            // Wrap button text in <span> for counter-skewing & attach click ripple
             document.addEventListener('DOMContentLoaded', () => {
                 const buttons = document.querySelectorAll('button');
                 buttons.forEach(btn => {
+                    if (!btn.querySelector('span')) {
+                        const span = document.createElement('span');
+                        while (btn.firstChild) {
+                            span.appendChild(btn.firstChild);
+                        }
+                        btn.appendChild(span);
+                    }
+
                     btn.addEventListener('click', function(e) {
                         const rect = btn.getBoundingClientRect();
                         const x = e.clientX - rect.left;
@@ -451,7 +471,7 @@
                 <div class="button-group">
                     <button onclick="importData()">import data</button>
                     <button onclick="exportData()">export data</button>
-                    <button onclick="clearData()" style="color: #f85149; border-color: rgba(248, 81, 73, 0.35);">clear data</button>
+                    <button onclick="clearData()" class="btn-danger">clear data</button>
                 </div>
             </div>
 
